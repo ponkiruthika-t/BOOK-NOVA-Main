@@ -1,0 +1,132 @@
+.bn-reader-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(14, 33, 24, 0.45);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.bn-reader-sheet {
+  width: 100%;
+  max-width: 720px;
+  max-height: min(86vh, 760px);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 38px 90px -20px rgba(14, 33, 24, 0.42);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bn-reader-sheet__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bn-reader-sheet__edition {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+
+.bn-reader-sheet__title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+}
+
+.bn-reader-sheet__author {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.bn-reader-sheet__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bn-reader-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-ivory-soft);
+  color: var(--color-forest);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bn-reader-ctrl--close {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.bn-reader-sheet__body {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  line-height: 1.78;
+}
+
+.bn-reader-sheet__body.is-md {
+  font-size: 1.24rem;
+}
+
+.bn-reader-sheet__body.is-lg {
+  font-size: 1.44rem;
+}
+
+.bn-reader-sheet__chapter {
+  margin: 0 0 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+.bn-reader-sheet__para {
+  margin: 0 0 1.15rem;
+}
+
+.bn-reader-sheet__para:first-of-type::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.85;
+  padding-right: 0.12em;
+  padding-top: 0.08em;
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+.bn-reader-sheet__footer {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.bn-reader-sheet__meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}

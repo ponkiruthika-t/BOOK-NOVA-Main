@@ -1,0 +1,200 @@
+/* ==========================================================================
+   BOOKNOVA GLOBAL BASE STYLES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-ivory);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  background-color: var(--bg-ivory);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.bn-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.bn-heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-forest);
+}
+
+/* Unified clean solid background shade across all pages and sections */
+.bn-subtle-paper {
+  background-color: var(--bg-ivory);
+}
+
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* Reusable Star Rating Styling */
+.bn-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bn-stars__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.bn-star-icon.is-filled {
+  color: var(--color-gold);
+}
+
+.bn-star-icon.is-half {
+  color: var(--color-gold);
+  opacity: 0.72;
+}
+
+.bn-star-icon.is-empty {
+  color: var(--border-medium);
+}
+
+.bn-star-partial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.bn-star-partial__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.bn-star-partial__fill .bn-star-icon {
+  flex-shrink: 0;
+}
+
+.bn-stars__value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Reusable Offer & Discount Price Styling across all book views */
+.bn-price-offer {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.bn-price-offer__now {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-forest);
+}
+
+.bn-price-offer__mrp {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.bn-price-offer__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.44rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sage-mist);
+  border: 1px solid var(--border-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-forest);
+}
+
+.bn-price-offer__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+
+.bn-price-offer.is-compact .bn-price-offer__now {
+  font-size: 0.9rem;
+}
+
+.bn-price-offer.is-compact .bn-price-offer__mrp {
+  font-size: 0.72rem;
+}
+
+.bn-price-offer.is-compact .bn-price-offer__badge {
+  font-size: 0.64rem;
+  padding: 0.1rem 0.36rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

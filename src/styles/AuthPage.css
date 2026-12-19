@@ -1,0 +1,1177 @@
+/* ==========================================================================
+   BOOKNOVA — FULL-SCREEN FOREST GREEN & IVORY 3D OPEN-BOOK AUTHENTICATION
+   Matches website Sage & Forest Green theme: #173226 | #0E2118 | #FAF7F0 | #C5A267
+   ========================================================================== */
+
+.bn-refbook-stage {
+  --book-navy: var(--color-forest, #173226);
+  --book-navy-deep: var(--color-forest-deep, #0e2118);
+  --book-brand-green: #0f3b26;
+  --book-ivory: #ffffff;
+  --book-ivory-shade: #eceeef;
+  --book-gold: var(--color-gold, #c5a267);
+  --book-gold-deep: var(--color-gold-deep, #a48148);
+  --book-ink: #173226;
+  --book-muted: #6c7870;
+  --book-border: #e4e7e5;
+
+  position: relative;
+  width: 100vw;
+  max-width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* ==========================================================================
+   DESKTOP TWO-PAGE BOOK VIEWPORT (>= 768px)
+   ========================================================================== */
+.bn-refbook-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  perspective: 2400px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+}
+
+.bn-refbook {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.bn-refbook.is-flat-open {
+  transform-style: flat;
+}
+
+.bn-refbook.is-closing,
+.bn-refbook.is-exiting-left {
+  pointer-events: none;
+}
+
+.bn-refbook__spine-cap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(250, 249, 245, 0.25) 0px,
+    rgba(250, 249, 245, 0.25) 2px,
+    var(--book-navy-deep) 2px,
+    var(--book-navy-deep) 5px
+  );
+  z-index: 28;
+  pointer-events: none;
+}
+
+.bn-refbook__spine-cap--top {
+  top: 0;
+}
+
+.bn-refbook__spine-cap--bottom {
+  bottom: 0;
+}
+
+/* Vertical Stitched Central Binding Shadow Over The Seam */
+.bn-refbook__spine-gutter {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(23, 50, 38, 0.04) 24%,
+    rgba(23, 50, 38, 0.14) 44%,
+    rgba(14, 33, 24, 0.28) 50%,
+    rgba(23, 50, 38, 0.14) 56%,
+    rgba(23, 50, 38, 0.04) 76%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 25;
+}
+
+.bn-refbook__spine-gutter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(14, 33, 24, 0.22);
+}
+
+/* Left & Right Book Halves (Each carries its own Forest Green cover backing + page stack) */
+.bn-refbook__half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  display: flex;
+  z-index: 5;
+}
+
+.bn-refbook__half--left {
+  left: 0;
+  transform-origin: right center;
+  padding: 11px 0 11px 26px;
+  background: linear-gradient(
+    90deg,
+    var(--book-navy-deep) 0%,
+    var(--book-navy) 3%,
+    var(--book-navy) 98%,
+    var(--book-navy-deep) 100%
+  );
+  box-shadow: inset 10px 0 18px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+.bn-refbook__half.is-hidden-under-lid,
+.bn-refbook-mobile__board.is-hidden-under-lid {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bn-refbook__half--right {
+  left: 50%;
+  transform-origin: left center;
+  padding: 11px 26px 11px 0;
+  background: linear-gradient(
+    90deg,
+    var(--book-navy-deep) 0%,
+    var(--book-navy) 2%,
+    var(--book-navy) 97%,
+    var(--book-navy-deep) 100%
+  );
+  box-shadow: inset -10px 0 18px rgba(0, 0, 0, 0.24);
+}
+
+/* Hinged Front Cover Assembly (Rotates 0 -> -180deg around spine, showing ivory left page inside!) */
+.bn-refbook__front-lid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 30;
+  will-change: transform;
+}
+
+.bn-refbook__front-lid.is-closed {
+  cursor: pointer;
+}
+
+.bn-refbook__lid-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.bn-refbook__lid-front {
+  transform: translateZ(3px);
+  padding: 24px;
+  border-radius: 3px 6px 6px 3px;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(0, 0, 0, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 6%,
+      transparent 16%,
+      rgba(0, 0, 0, 0.14) 100%
+    ),
+    var(--book-navy);
+  box-shadow:
+    10px 0 0 -2px var(--book-ivory),
+    13px 0 0 -1px var(--book-ivory-shade),
+    0 26px 56px rgba(14, 33, 24, 0.24);
+}
+
+.bn-refbook__front-lid.is-opening .bn-refbook__lid-front {
+  box-shadow: 0 18px 42px rgba(14, 33, 24, 0.22);
+}
+
+.bn-refbook__closed-spine-rib {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 16px;
+  width: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.35),
+    rgba(255, 255, 255, 0.1)
+  );
+}
+
+.bn-refbook__closed-gold-border {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(199, 166, 111, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.bn-refbook__closed-brand {
+  transform: scale(var(--lid-comp-x, 1), var(--lid-comp-y, 1));
+  transform-origin: center;
+}
+
+.bn-refbook__closed-brand .bn-logo--light {
+  color: #faf9f5;
+}
+
+.bn-refbook__lid-back {
+  transform: rotateY(180deg) translateZ(1px);
+  display: flex;
+  padding: 11px 0 11px 26px;
+  background: linear-gradient(
+    90deg,
+    var(--book-navy-deep) 0%,
+    var(--book-navy) 3%,
+    var(--book-navy) 98%,
+    var(--book-navy-deep) 100%
+  );
+  box-shadow: inset 10px 0 18px rgba(0, 0, 0, 0.24);
+}
+
+/* Visible Stacked Page Fore-Edges (Ivory strata between hardcover board & open sheet) */
+.bn-refbook__edge-stack {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  width: 11px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bn-refbook__edge-stack--left {
+  left: 15px;
+  background:
+    linear-gradient(90deg, rgba(23, 50, 38, 0.12) 0%, transparent 100%),
+    repeating-linear-gradient(
+      90deg,
+      #ffffff 0px,
+      #ffffff 2px,
+      #e3e6e4 2px,
+      #e3e6e4 3.5px
+    );
+  border-right: 1px solid #d9dddb;
+}
+
+.bn-refbook__edge-stack--right {
+  right: 15px;
+  background:
+    linear-gradient(270deg, rgba(23, 50, 38, 0.12) 0%, transparent 100%),
+    repeating-linear-gradient(
+      90deg,
+      #ffffff 0px,
+      #ffffff 2px,
+      #e3e6e4 2px,
+      #e3e6e4 3.5px
+    );
+  border-left: 1px solid #d9dddb;
+}
+
+.bn-refbook__page--leaf .bn-refbook__edge-stack,
+.bn-refbook__turn-face .bn-refbook__edge-stack {
+  top: 3px;
+  bottom: 3px;
+}
+
+/* Individual Crisp White Book Page Canvas */
+.bn-refbook__page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border-top: 1px solid var(--book-border);
+  border-bottom: 1px solid var(--book-border);
+  overflow: hidden;
+}
+
+/* Subtle paper sheen */
+.bn-refbook__page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.014'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Realistic cylindrical spine gutter shading over pure white pages */
+.bn-refbook__page--left {
+  background: linear-gradient(
+    90deg,
+    #f7f8f7 0%,
+    #ffffff 7%,
+    #ffffff 86%,
+    #f4f5f4 96%,
+    #e9ecea 100%
+  );
+  border-left: 1px solid var(--book-border);
+  box-shadow: inset 6px 0 14px -10px rgba(14, 33, 24, 0.12);
+}
+
+.bn-refbook__page--right {
+  background: linear-gradient(
+    270deg,
+    #f7f8f7 0%,
+    #ffffff 7%,
+    #ffffff 86%,
+    #f4f5f4 96%,
+    #e9ecea 100%
+  );
+  border-right: 1px solid var(--book-border);
+  box-shadow: inset -6px 0 14px -10px rgba(14, 33, 24, 0.12);
+}
+
+/* Subtle Top-Left Circular Back Icon Button inside Left Page */
+.bn-refbook-back-dot {
+  position: absolute;
+  top: clamp(16px, 2.6vh, 26px);
+  left: clamp(18px, 2.4vw, 30px);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #dfe3e0;
+  background-color: #ffffff;
+  color: var(--book-ink);
+  box-shadow: 0 2px 8px rgba(25, 47, 83, 0.08);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.bn-refbook-back-dot:hover {
+  transform: translateX(-2px);
+  border-color: var(--book-gold);
+  box-shadow: 0 4px 12px rgba(25, 47, 83, 0.12);
+}
+
+/* Low-shade "Join as a Vendor →" link pinned at top-right corner of Login / Sign-Up pages */
+.bn-refbook-admin-top-link {
+  position: absolute;
+  top: clamp(18px, 2.8vh, 28px);
+  right: clamp(18px, 2.4vw, 30px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(23, 50, 38, 0.5);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 160ms ease,
+    gap 160ms ease;
+}
+
+.bn-refbook-admin-top-link svg {
+  flex-shrink: 0;
+  transition: transform 160ms ease;
+}
+
+.bn-refbook-admin-top-link:hover {
+  color: rgba(23, 50, 38, 0.82);
+}
+
+.bn-refbook-admin-top-link:hover svg {
+  transform: translateX(3px);
+}
+
+.bn-refbook-admin-top-link.is-ghost {
+  pointer-events: none;
+}
+
+/* Centered BOOKNOVA Emblem + Brand Name on Left Page (ONLY branding!) */
+.bn-refbook__left-brand {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.bn-refbook__left-brand .bn-logo {
+  color: var(--book-brand-green);
+  transform: scale(1.62);
+  transform-origin: center;
+}
+
+.bn-refbook__left-brand .bn-logo__name {
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  color: var(--book-brand-green);
+}
+
+/* Scrollable Inner Container on Right Page (centers seamlessly at 100vh without desktop scroll) */
+.bn-refbook__right-scroll {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  padding: clamp(0.85rem, 2.4vh, 2rem) clamp(1.5rem, 4vw, 4.25rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.bn-refbook__right-inner {
+  width: 100%;
+  max-width: 392px;
+  margin: auto;
+}
+
+.bn-refbook__inline-notice {
+  margin: 0 0 0.75rem;
+  padding: 0.48rem 0.72rem;
+  border-left: 2px solid var(--book-gold);
+  background-color: rgba(199, 166, 111, 0.14);
+  font-size: 0.78rem;
+  color: var(--book-navy);
+}
+
+/* ==========================================================================
+   3D DEDICATED PAGE-TURNING LAYER (No layout shift / no jerk!)
+   ========================================================================== */
+.bn-refbook__turn-layer {
+  position: absolute;
+  inset: 11px 15px;
+  perspective: 2400px;
+  perspective-origin: 50% 50%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.bn-refbook__turn-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(14, 33, 24, 0.24) 0%,
+    rgba(14, 33, 24, 0.08) 54%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.bn-refbook__turn-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(50% - 11px);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.bn-refbook__turn-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: -8px 0 26px rgba(14, 33, 24, 0.14);
+}
+
+.bn-refbook__turn-face--back {
+  transform: rotateY(180deg);
+  box-shadow: 8px 0 26px rgba(14, 33, 24, 0.14);
+}
+
+.bn-refbook__page--leaf {
+  user-select: none;
+}
+
+/* ==========================================================================
+   LOGIN & SIGN-UP FORM TYPOGRAPHY & BOXED INPUTS (Exact Reference Match)
+   ========================================================================== */
+.bn-book-form-sheet {
+  display: flex;
+  flex-direction: column;
+}
+
+.bn-book-form-sheet.is-mirror {
+  user-select: none;
+}
+
+.bn-book-form-header {
+  margin-bottom: clamp(0.85rem, 1.8vh, 1.25rem);
+}
+
+.bn-book-form-title {
+  margin: 0;
+  font-size: clamp(1.38rem, 2vw, 1.72rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--book-navy);
+}
+
+.bn-book-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.62rem, 1.35vh, 0.92rem);
+}
+
+.bn-book-form-sheet.is-signup-mode .bn-book-form {
+  gap: clamp(0.48rem, 1.05vh, 0.72rem);
+}
+
+.bn-book-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.bn-book-field label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--book-gold-deep);
+}
+
+.bn-book-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Boxed Ivory Input matching reference screenshots with left icon */
+.bn-book-input-wrap--boxed {
+  height: clamp(38px, 5.4vh, 43px);
+  border: 1px solid #dfe3e0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.bn-book-field:focus-within .bn-book-input-wrap--boxed {
+  border-color: var(--book-gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(199, 166, 111, 0.16);
+}
+
+.bn-book-field.has-error .bn-book-input-wrap--boxed {
+  border-color: #c24136;
+  box-shadow: 0 0 0 2px rgba(194, 65, 54, 0.12);
+}
+
+.bn-book-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--book-muted);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: color 180ms ease;
+}
+
+.bn-book-field:focus-within .bn-book-input-icon {
+  color: var(--book-navy);
+}
+
+.bn-book-input-wrap--boxed input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 0.85rem 0 2.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--book-ink);
+  outline: none;
+}
+
+.bn-book-input-wrap--boxed input::placeholder {
+  color: var(--book-muted);
+  opacity: 0.88;
+}
+
+.bn-book-field__pw input {
+  padding-right: 4.35rem;
+}
+
+.bn-book-pw-toggle {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5c6776;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.bn-book-pw-toggle:hover {
+  color: var(--book-navy);
+}
+
+.bn-book-field-hint {
+  font-size: 0.7rem;
+  color: #6b7280;
+  transition: color 180ms ease;
+}
+
+.bn-book-field-hint.is-met {
+  color: var(--book-navy);
+  font-weight: 600;
+}
+
+.bn-book-field-error {
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: #b83a2e;
+}
+
+.bn-book-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.15rem;
+  font-size: 0.76rem;
+}
+
+.bn-book-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--book-ink);
+  cursor: pointer;
+}
+
+.bn-book-check input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--book-navy);
+  cursor: pointer;
+}
+
+.bn-book-forgot-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--book-gold-deep);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.bn-book-forgot-btn:hover {
+  color: var(--book-navy);
+  text-decoration: underline;
+}
+
+.bn-book-status-note {
+  margin: 0;
+  padding: 0.48rem 0.72rem;
+  border-left: 2px solid var(--book-gold);
+  background-color: rgba(199, 166, 111, 0.14);
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: var(--book-navy);
+}
+
+.bn-book-error {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #b83a2e;
+}
+
+/* Primary Navy CTA Button */
+.bn-book-submit-btn {
+  margin-top: 0.25rem;
+  width: 100%;
+  height: clamp(40px, 5.6vh, 44px);
+  border: none;
+  border-radius: 6px;
+  background-color: var(--book-navy);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(25, 47, 83, 0.18);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.bn-book-submit-btn:hover:not(:disabled) {
+  background-color: var(--book-navy-deep);
+  box-shadow: 0 6px 16px rgba(25, 47, 83, 0.25);
+}
+
+.bn-book-submit-btn:disabled {
+  opacity: 0.82;
+  cursor: wait;
+}
+
+.bn-book-btn-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.bn-book-spinner {
+  animation: bnBookSpin 0.8s linear infinite;
+}
+
+@keyframes bnBookSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* OR Divider & Google Authentication Button */
+.bn-book-social {
+  margin-top: clamp(0.62rem, 1.35vh, 0.88rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.58rem, 1.25vh, 0.8rem);
+}
+
+.bn-book-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--book-muted);
+}
+
+.bn-book-or-divider span:first-child,
+.bn-book-or-divider span:last-child {
+  flex: 1;
+  height: 1px;
+  background-color: #dfe3e0;
+}
+
+.bn-book-google-btn {
+  width: 100%;
+  height: clamp(39px, 5.4vh, 43px);
+  border: 1px solid #dfe3e0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--book-ink);
+  font-size: 0.83rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.bn-book-google-btn:hover:not(:disabled) {
+  background-color: #ffffff;
+  border-color: var(--book-gold);
+  transform: translateY(-1px);
+}
+
+/* Sample Customer Login Pill Bar */
+.bn-book-demo-bar {
+  margin-top: clamp(0.6rem, 1.3vh, 0.85rem);
+  padding: 0.56rem 0.72rem;
+  border-radius: 8px;
+  background-color: #f4f8f5;
+  border: 1px solid rgba(23, 50, 38, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bn-book-demo-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #48524b;
+}
+
+.bn-book-demo-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+}
+
+.bn-book-demo-pill {
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 50, 38, 0.22);
+  background-color: #ffffff;
+  color: #173226;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.bn-book-demo-pill:hover:not(:disabled) {
+  background-color: #173226;
+  color: #ffffff;
+}
+
+.bn-book-demo-pill:disabled {
+  opacity: 0.72;
+}
+
+/* Bottom Page Flip Link */
+.bn-book-switch-row {
+  margin-top: clamp(0.7rem, 1.5vh, 1rem);
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--book-muted);
+}
+
+.bn-book-switch-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--book-gold-deep);
+  cursor: pointer;
+}
+
+.bn-book-switch-link:hover {
+  color: var(--book-navy);
+  text-decoration: underline;
+}
+
+/* Welcome Confirmation State */
+.bn-book-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: 2rem;
+}
+
+.bn-book-welcome__badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid var(--book-gold);
+  color: var(--book-gold-deep);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+
+.bn-book-welcome__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--book-navy);
+}
+
+.bn-book-welcome__sub {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--book-ink);
+}
+
+/* ==========================================================================
+   TABLET RESPONSIVE SCALING (768px - 1024px & Short Tablets)
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .bn-refbook__right-scroll {
+    padding: clamp(0.85rem, 2vh, 1.4rem) clamp(1rem, 2.5vw, 2.1rem);
+  }
+
+  .bn-refbook__left-brand .bn-logo {
+    transform: scale(1.24);
+  }
+
+  .bn-book-form-title {
+    font-size: clamp(1.26rem, 2vw, 1.54rem);
+  }
+
+  .bn-refbook-back-dot {
+    top: 14px;
+    left: 14px;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 768px) {
+  .bn-refbook__right-scroll {
+    padding-block: 0.75rem;
+  }
+
+  .bn-book-form {
+    gap: 0.42rem;
+  }
+
+  .bn-book-input-wrap--boxed {
+    height: 36px;
+  }
+
+  .bn-book-submit-btn,
+  .bn-book-google-btn {
+    height: 38px;
+  }
+}
+
+/* ==========================================================================
+   MOBILE FULL-SCREEN SINGLE-PAGE BOOK (< 768px)
+   White blank entrance canvas -> Slide from right -> Expand to 100vw x 100dvh
+   ========================================================================== */
+.bn-refbook-mobile {
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  perspective: 1600px;
+  overflow: hidden;
+}
+
+.bn-refbook-mobile__book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.bn-refbook-mobile__book.is-flat-open {
+  transform-style: flat;
+}
+
+.bn-refbook-mobile__board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--book-navy);
+  padding: 7px 16px 7px 7px;
+  display: flex;
+  box-shadow: 0 24px 50px rgba(14, 33, 24, 0.2);
+}
+
+/* Visible right stacked page edge on mobile book */
+.bn-refbook-mobile__board::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 9px;
+  width: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 2px,
+    #e3e6e4 2px,
+    #e3e6e4 3px
+  );
+  border-left: 1px solid #d9dddb;
+}
+
+/* Hinged Green Hardcover Front Lid on Mobile (reveals white page + fore-edges immediately as it opens) */
+.bn-refbook-mobile__lid {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 25;
+  will-change: transform, opacity;
+}
+
+.bn-refbook-mobile__lid.is-closed {
+  cursor: pointer;
+}
+
+.bn-refbook-mobile__lid .bn-refbook__lid-front {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(3px);
+  border-radius: 4px 7px 7px 4px;
+  padding: 18px;
+  box-shadow:
+    10px 0 0 -2px #ffffff,
+    13px 0 0 -1px #e4e7e5,
+    0 24px 50px rgba(14, 33, 24, 0.25);
+}
+
+.bn-refbook-mobile__lid-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(1px);
+  border: 7px solid var(--book-navy);
+  background: linear-gradient(
+    90deg,
+    #f7f8f7 0%,
+    #ffffff 14%,
+    #f4f5f4 96%,
+    #e9ecea 100%
+  );
+}
+
+.bn-refbook-mobile__page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid var(--book-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding:
+    max(0.85rem, env(safe-area-inset-top))
+    clamp(1rem, 4.5vw, 1.65rem)
+    max(1.5rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.bn-refbook-mobile__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-bottom: 0.72rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--book-border);
+  cursor: pointer;
+}
+
+.bn-refbook-mobile__topbar .bn-refbook-back-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+}
+
+.bn-refbook-mobile__topbar .bn-refbook-admin-top-link {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  font-size: 0.76rem;
+}
+
+.bn-refbook-mobile__brand .bn-logo {
+  color: var(--book-brand-green);
+}
+
+.bn-refbook-mobile__brand .bn-logo__name {
+  color: var(--book-brand-green);
+  letter-spacing: 0.02em;
+}
+
+.bn-refbook-mobile__body {
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  margin-block: auto;
+  perspective: 1200px;
+}
+
+.bn-refbook-mobile__sheet {
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 767.98px) {
+  .bn-book-input-wrap--boxed {
+    height: 44px;
+  }
+
+  .bn-book-input-wrap--boxed input {
+    font-size: 16px;
+  }
+
+  .bn-book-submit-btn,
+  .bn-book-google-btn {
+    height: 46px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-height: 690px) and (max-width: 767.98px) {
+  .bn-refbook-mobile__body {
+    margin-block: 0;
+    padding-bottom: 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .bn-refbook-mobile__page {
+    padding-inline: 0.78rem;
+  }
+
+  .bn-refbook-mobile__brand .bn-logo {
+    transform: scale(0.86);
+    transform-origin: center;
+  }
+
+  .bn-refbook-mobile__topbar .bn-refbook-admin-top-link {
+    font-size: 0.7rem;
+  }
+
+  .bn-book-form-title {
+    font-size: 1.28rem;
+  }
+
+  .bn-book-options-row {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+}

@@ -1,0 +1,374 @@
+.bn-ai-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  background: rgba(14, 24, 19, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bn-ai-panel {
+  width: min(440px, 100%);
+  height: 100%;
+  background-color: var(--bg-ivory);
+  border-left: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.bn-ai-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bn-ai-panel__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.bn-ai-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--color-forest);
+  color: var(--text-on-dark);
+  border: 1px solid var(--border-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.bn-ai-panel__title {
+  font-size: 1.45rem;
+}
+
+.bn-ai-panel__sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.bn-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bn-ai-chip {
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-ivory-soft);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all var(--duration-fast) var(--ease-editorial);
+}
+
+.bn-ai-chip:hover {
+  border-color: var(--border-gold);
+  background-color: var(--bg-parchment);
+  color: var(--color-forest);
+}
+
+.bn-ai-thread {
+  flex: 1;
+  overflow-y: auto;
+  padding-block: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bn-ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 92%;
+}
+
+.bn-ai-msg.is-user {
+  align-self: flex-end;
+}
+
+.bn-ai-msg.is-assistant {
+  align-self: flex-start;
+}
+
+.bn-ai-msg__text {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.bn-ai-msg.is-user .bn-ai-msg__text {
+  background-color: var(--color-forest);
+  color: var(--text-on-dark);
+  border-bottom-right-radius: 4px;
+}
+
+.bn-ai-msg.is-assistant .bn-ai-msg__text {
+  background-color: var(--bg-parchment);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+}
+
+.bn-ai-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bn-ai-book-card {
+  padding: 0.9rem;
+  border-radius: 12px;
+  background-color: var(--bg-ivory-soft);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bn-ai-book-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bn-ai-book-card__head strong {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--color-forest);
+}
+
+.bn-ai-book-card__head span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-gold-deep);
+}
+
+.bn-ai-book-card__author {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.bn-ai-book-card__reason {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.bn-ai-book-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.bn-ai-input-bar {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.bn-ai-input-bar input {
+  flex: 1;
+  padding: 0.68rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background-color: var(--bg-ivory-soft);
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.bn-ai-input-bar input:focus {
+  border-color: var(--color-gold);
+}
+
+.bn-ai-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-forest);
+  color: var(--text-on-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Floating Novie dock: Cloud greeting popup (with inline dismiss) + Ask Novie button */
+.bn-ai-fab-dock {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+}
+
+.bn-ai-cloud-popup {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.4rem 0.32rem 0.85rem;
+  border-radius: 22px;
+  border: 1px solid var(--border-gold);
+  background-color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(14, 33, 24, 0.16);
+  transition:
+    transform var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.bn-ai-cloud-popup:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-forest);
+}
+
+.bn-ai-cloud-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.14rem 0.15rem 0.14rem 0;
+  border: none;
+  background: transparent;
+  color: var(--color-forest);
+  font-size: 0.79rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bn-ai-cloud-btn strong {
+  font-weight: 700;
+  color: var(--color-forest);
+}
+
+.bn-ai-cloud-icon {
+  color: var(--color-forest);
+  fill: var(--color-sage-mist);
+  flex-shrink: 0;
+}
+
+.bn-ai-cloud-cancel {
+  position: relative;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background-color: rgba(23, 50, 38, 0.06);
+  color: var(--color-forest);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.bn-ai-cloud-cancel:hover {
+  background-color: var(--color-forest);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+/* Soft thought-cloud tail pointing down toward Ask Novie */
+.bn-ai-cloud-puff {
+  position: absolute;
+  right: 28px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border-right: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  transform: rotate(45deg);
+  z-index: 1;
+  transition: border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.bn-ai-cloud-popup:hover .bn-ai-cloud-puff {
+  border-right-color: var(--color-forest);
+  border-bottom-color: var(--color-forest);
+}
+
+.bn-ai-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.18rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold);
+  background-color: var(--color-forest);
+  color: var(--text-on-dark);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-book);
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.bn-ai-fab:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 540px) {
+  .bn-ai-panel {
+    width: 100%;
+    border-left: none;
+    padding:
+      max(1rem, env(safe-area-inset-top))
+      1rem
+      max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .bn-ai-input-bar input {
+    font-size: 16px;
+  }
+
+  .bn-ai-fab-dock {
+    right: 0.85rem;
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+  }
+
+  .bn-ai-cloud-popup {
+    padding: 0.28rem 0.34rem 0.28rem 0.72rem;
+  }
+
+  .bn-ai-cloud-btn {
+    font-size: 0.75rem;
+  }
+
+  .bn-ai-cloud-cancel {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bn-ai-fab {
+    padding: 0.64rem 1rem;
+    font-size: 0.8rem;
+  }
+}

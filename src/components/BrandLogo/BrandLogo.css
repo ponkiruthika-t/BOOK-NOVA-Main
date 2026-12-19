@@ -1,0 +1,211 @@
+.bn-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.56rem;
+  user-select: none;
+}
+
+.bn-logo--layout-stack {
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.bn-logo--dark {
+  color: #0f3b26;
+}
+
+.bn-logo--light {
+  color: var(--book-binding-ink, #f7f4ec);
+}
+
+.bn-logo__crest {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 35px;
+  flex-shrink: 0;
+  color: inherit;
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.bn-logo__crest svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bn-logo:hover .bn-logo__crest {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.bn-logo--sm .bn-logo__crest {
+  width: 34px;
+  height: 28px;
+}
+
+.bn-logo--splash .bn-logo__crest {
+  width: clamp(114px, 24vw, 152px);
+  height: clamp(94px, 20vw, 126px);
+}
+
+.bn-logo__name {
+  font-family:
+    'Eurostile Extended',
+    'Eurostile-BoldExtendedTwo',
+    'Eurostile LT Std',
+    'Eurostile',
+    'Michroma',
+    'Orbitron',
+    sans-serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  font-stretch: expanded;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: inherit;
+  -webkit-text-stroke: 0.32px currentColor;
+}
+
+.bn-logo--sm .bn-logo__name {
+  font-size: 1.02rem;
+  letter-spacing: 0.015em;
+  -webkit-text-stroke: 0.25px currentColor;
+}
+
+.bn-logo--splash .bn-logo__name {
+  font-size: clamp(1.48rem, 4.4vw, 2.28rem);
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 0.45px currentColor;
+}
+
+/* ==========================================================================
+   WAVEABLE BOOK PAPERS ANIMATION (Anchored cleanly at spine 32px 42px)
+   ========================================================================== */
+.bn-logo__leaf,
+.bn-logo__slab,
+.bn-logo__spark,
+.bn-logo__dots {
+  transform-box: view-box;
+  transform-origin: 32px 42px;
+}
+
+.bn-logo__spark,
+.bn-logo__dots {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bn-logo--wave-always .bn-logo__leaf,
+.bn-logo--wave-always .bn-logo__spark,
+.bn-logo--wave-always .bn-logo__dots {
+  will-change: transform, opacity;
+}
+
+@keyframes bnPaperWaveLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  34% {
+    transform: rotate(-7.5deg);
+  }
+  68% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes bnPaperWaveRight {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  34% {
+    transform: rotate(7.5deg);
+  }
+  68% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes bnSparkFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translateY(-2.4px);
+    opacity: 1;
+  }
+}
+
+@keyframes bnDotShimmer {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(-1.8px);
+    opacity: 1;
+  }
+}
+
+/* Continuous wave (Splash Screen) OR interactive hover wave across website */
+.bn-logo--wave-always .bn-logo__leaf--l4,
+.bn-logo--wave-hover:hover .bn-logo__leaf--l4 {
+  animation: bnPaperWaveLeft 1.15s ease-in-out infinite 0s;
+}
+
+.bn-logo--wave-always .bn-logo__leaf--l3,
+.bn-logo--wave-hover:hover .bn-logo__leaf--l3 {
+  animation: bnPaperWaveLeft 1.15s ease-in-out infinite 0.08s;
+}
+
+.bn-logo--wave-always .bn-logo__leaf--l2,
+.bn-logo--wave-hover:hover .bn-logo__leaf--l2 {
+  animation: bnPaperWaveLeft 1.15s ease-in-out infinite 0.16s;
+}
+
+.bn-logo--wave-always .bn-logo__leaf--l1,
+.bn-logo--wave-hover:hover .bn-logo__leaf--l1 {
+  animation: bnPaperWaveLeft 1.15s ease-in-out infinite 0.24s;
+}
+
+.bn-logo--wave-always .bn-logo__leaf--r4,
+.bn-logo--wave-hover:hover .bn-logo__leaf--r4 {
+  animation: bnPaperWaveRight 1.15s ease-in-out infinite 0.05s;
+}
+
+.bn-logo--wave-always .bn-logo__leaf--r3,
+.bn-logo--wave-hover:hover .bn-logo__leaf--r3 {
+  animation: bnPaperWaveRight 1.15s ease-in-out infinite 0.13s;
+}
+
+.bn-logo--wave-always .bn-logo__leaf--r2,
+.bn-logo--wave-hover:hover .bn-logo__leaf--r2 {
+  animation: bnPaperWaveRight 1.15s ease-in-out infinite 0.21s;
+}
+
+.bn-logo--wave-always .bn-logo__leaf--r1,
+.bn-logo--wave-hover:hover .bn-logo__leaf--r1 {
+  animation: bnPaperWaveRight 1.15s ease-in-out infinite 0.29s;
+}
+
+.bn-logo--wave-always .bn-logo__spark,
+.bn-logo--wave-hover:hover .bn-logo__spark {
+  animation: bnSparkFloat 1.15s ease-in-out infinite;
+}
+
+.bn-logo--wave-always .bn-logo__dots,
+.bn-logo--wave-hover:hover .bn-logo__dots {
+  animation: bnDotShimmer 1.2s ease-in-out infinite 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-logo__leaf,
+  .bn-logo__spark,
+  .bn-logo__dots {
+    animation: none !important;
+  }
+}

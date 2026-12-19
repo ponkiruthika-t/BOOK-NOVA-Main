@@ -1,0 +1,73 @@
+.bn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.bn-btn--sm {
+  padding: 0.56rem 1.1rem;
+  font-size: var(--text-xs);
+}
+
+.bn-btn--md {
+  padding: 0.86rem 1.7rem;
+  font-size: var(--text-sm);
+}
+
+.bn-btn--lg {
+  padding: 1rem 2.15rem;
+  font-size: 0.95rem;
+}
+
+.bn-btn--primary {
+  background-color: var(--color-forest);
+  color: var(--text-on-dark);
+  box-shadow: 0 10px 24px -10px rgba(23, 50, 38, 0.38);
+}
+
+.bn-btn--primary:hover {
+  background-color: var(--color-forest-soft);
+  color: var(--text-on-dark);
+  box-shadow: 0 14px 30px -10px rgba(23, 50, 38, 0.45);
+}
+
+.bn-btn--secondary {
+  background-color: var(--bg-card-glass);
+  color: var(--color-forest);
+  border-color: var(--border-gold);
+  backdrop-filter: blur(8px);
+}
+
+.bn-btn--secondary:hover {
+  background-color: var(--bg-parchment);
+  border-color: var(--color-gold);
+}
+
+.bn-btn--ghost {
+  background-color: transparent;
+  color: var(--color-forest);
+  padding-inline: 0.75rem;
+}
+
+.bn-btn--ghost:hover {
+  color: var(--color-gold-deep);
+}
+
+.bn-btn__icon {
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.bn-btn:hover .bn-btn__icon {
+  transform: translateX(2px);
+}

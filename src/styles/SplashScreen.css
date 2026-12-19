@@ -1,0 +1,73 @@
+.bn-splash {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  background-color: #ffffff;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+  contain: layout paint;
+}
+
+.bn-splash.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bn-splash__glow {
+  position: absolute;
+  width: min(460px, 85vw);
+  height: min(460px, 85vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(15, 59, 38, 0.055) 0%,
+    rgba(197, 162, 103, 0.04) 44%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.bn-splash__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.35rem;
+}
+
+.bn-splash__bar-track {
+  width: clamp(110px, 26vw, 158px);
+  height: 2px;
+  border-radius: 999px;
+  background-color: rgba(15, 59, 38, 0.12);
+  overflow: hidden;
+}
+
+@keyframes bnSplashBarFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bn-splash__bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f3b26 0%, #c5a267 100%);
+  animation: bnSplashBarFill 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
